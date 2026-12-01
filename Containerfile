@@ -3,6 +3,7 @@ WORKDIR /app
 
 # curl dipakai untuk health check
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
 
@@ -17,4 +18,4 @@ RUN useradd -u 1001 -m appuser
 USER 1001
 EXPOSE 8080
 
-CMD ["gunicorn", "-b", "0.0.0.0:8080", "app:app"]
+CMD ["gunicorn", "-b", "[::]:8080", "app:app"]
